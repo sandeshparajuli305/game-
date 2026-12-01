@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b25">
+  <title>Tic Tac Go — Neon Challenge</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen text-white">
+  <main class="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 py-6 sm:px-8 sm:py-9">
+    <header class="mb-6 flex flex-wrap items-end justify-between gap-5">
+      <div>
+        <p class="mb-2 text-xs font-extrabold uppercase tracking-[.34em] text-fuchsia-300">Classic Tic-Tac-Toe · Neon edition</p>
+        <h1 class="text-4xl font-black tracking-tight sm:text-5xl">TIC TAC <span class="title-glow">GO</span></h1>
+        <p class="mt-2 text-sm text-indigo-100/60">Pick your mode. Make your move. Own the board.</p>
+      </div>
+      <section class="mode-panel" aria-label="Game mode">
+        <span class="mode-caption">PLAY MODE</span>
+        <div class="grid grid-cols-2 gap-2">
+          <button class="mode-button active" type="button" data-mode="computer" aria-pressed="true">🤖 Computer</button>
+          <button class="mode-button" type="button" data-mode="two-player" aria-pressed="false">👥 Two players</button>
+        </div>
+      </section>
+    </header>
+
+    <div class="game-layout grid flex-1 items-start gap-6">
+      <section class="min-w-0">
+        <div class="mb-3 grid grid-cols-3 gap-2 sm:gap-3" aria-label="Match score">
+          <div class="score-card"><span id="score-x-label" class="score-caption">You · X</span><strong id="score-x">0</strong></div>
+          <div class="score-card"><span class="score-caption">Draws</span><strong id="score-draws">0</strong></div>
+          <div class="score-card"><span id="score-o-label" class="score-caption">Computer · O</span><strong id="score-o">0</strong></div>
+        </div>
+
+        <div class="turn-panel">
+          <div class="flex min-w-0 flex-1 items-center gap-3">
+            <span id="turn-mark" class="turn-mark mark-x">X</span>
+            <div>
+              <p id="turn-label" class="font-extrabold">Your turn</p>
+              <p id="turn-hint" class="text-xs text-indigo-100/50">You are X · Computer is O</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="board-frame">
+          <div id="board" class="board-grid" role="grid" aria-label="Tic Tac Toe board"></div>
+          <div id="result-overlay" class="result-overlay hidden">
+            <div class="result-card">
+              <div class="winner-burst" aria-hidden="true"><span>✦</span><span>✧</span><span>★</span><span>✦</span><span>✧</span><span>★</span></div>
+              <div id="result-icon" class="mb-2 text-4xl">🎉</div>
+              <h2 id="result-title" class="text-2xl font-black">Congratulations!</h2>
+              <p id="result-message" class="mt-2 text-sm text-indigo-100/70"></p>
+              <button id="continue-button" class="primary-button mt-5" type="button">Play again</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <p id="board-caption" class="text-sm text-indigo-100/50">Get 3 in a row to win.</p>
+          <div class="flex gap-2">
+            <button id="restart-round" class="small-button" type="button">↻ Restart round</button>
+            <button id="new-game" class="small-button" type="button">＋ New game</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="space-y-4">
+        <section class="info-card">
+          <p class="eyebrow">CLASSIC MATCH</p>
+          <h2 class="mt-2 text-xl font-black">A small board. Big brain.</h2>
+          <p class="mt-3 text-sm leading-6 text-indigo-100/60">Take turns filling the 3 × 3 grid. The first to line up three marks wins the round.</p>
+          <div class="rule-pills mt-5"><span>3 × 3 board</span><span>3 in a row</span></div>
+        </section>
+        <section class="info-card">
+          <p class="eyebrow">HOW TO PLAY</p>
+          <ul class="mt-4 space-y-3 text-sm leading-5 text-indigo-100/60">
+            <li class="flex gap-3"><span class="list-dot">01</span><span>Choose computer or two-player mode.</span></li>
+            <li class="flex gap-3"><span class="list-dot">02</span><span>Take turns placing X and O. Match a row, column, or diagonal.</span></li>
+            <li class="flex gap-3"><span class="list-dot">03</span><span>Restart round to replay, or New game to clear the score.</span></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+    <footer class="mt-8 text-center text-xs text-indigo-100/30">TIC TAC GO · Pick a square, light up the board.</footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
